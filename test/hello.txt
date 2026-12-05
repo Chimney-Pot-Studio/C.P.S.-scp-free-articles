@@ -1,3 +1,0 @@
-Hello from ghfile.js
-第二行内容
-第三行：已更新
