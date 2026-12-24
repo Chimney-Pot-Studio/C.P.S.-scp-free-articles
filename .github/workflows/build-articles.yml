@@ -1,0 +1,46 @@
+name: Build Articles
+
+# 监听 Main-Document/ 与 Story-like-Document/ 下的 .md 文档变更，
+# 用 pandoc 编译为 HTML 并把产物提交回仓库（raw.githubusercontent 直接可访问）。
+
+on:
+  push:
+    paths:
+      - 'Main-Document/**'
+      - 'Story-like-Document/**'
+      - 'scripts/build.py'
+      - '.github/workflows/build-articles.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-articles
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install pandoc
+        run: sudo apt-get update && sudo apt-get install -y pandoc
+
+      - name: Build (Markdown -> HTML + index.json)
+        run: python3 scripts/build.py
+
+      - name: Commit compiled output if changed
+        run: |
+          git config user.name  "cra-build-bot"
+          git config user.email "noreply@chimney-pot-studio.local"
+          if git status --porcelain compiled/ | grep -q .; then
+            git add compiled/
+            git commit -m "build: recompile articles [skip ci]"
+            git push origin HEAD
+          else
+            echo "no changes to compiled output"
+          fi
