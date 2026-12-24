@@ -1,12 +1,12 @@
 name: Build Articles
 
-# 监听 Main-Document/ 与 Story-like-Document/ 下的 .md 文档变更，
+# 监听 Main-Documents/ 与 Story-like-Document/ 下的 .md 文档变更，
 # 用 pandoc 编译为 HTML 并把产物提交回仓库（raw.githubusercontent 直接可访问）。
 
 on:
   push:
     paths:
-      - 'Main-Document/**'
+      - 'Main-Documents/**'
       - 'Story-like-Document/**'
       - 'scripts/build.py'
       - '.github/workflows/build-articles.yml'

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Cra 文档仓库构建器
-- 扫描 Main-Document/ 、Story-like-Document/ 下的 .md
+- 扫描 Main-Documents/ 、Story-like-Document/ 下的 .md
 - 解析 front matter（--- 包裹的 key: value 区块）
 - 用 pandoc 把正文编译成 HTML，包进统一模板
 - 输出到 compiled/<dir>/<stem>.html 与 compiled/index.json
@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DIR_MAIN = ROOT / "Main-Document"
+DIR_MAIN = ROOT / "Main-Documents"
 DIR_STORY = ROOT / "Story-like-Document"
 OUT = ROOT / "compiled"
 

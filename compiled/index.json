@@ -1,0 +1,29 @@
+{
+  "main": [
+    {
+      "id": "scp-free-001",
+      "title": "SCP-Free 示例文档",
+      "author": "Chimney-Pot",
+      "date": "2026-12-24",
+      "tags": [
+        "示例",
+        "主文档"
+      ],
+      "file": "compiled/Main-Documents/scp-free-001_示例文档.html"
+    }
+  ],
+  "story": [
+    {
+      "id": "scp-free-story-001",
+      "title": "示例叙事文档",
+      "author": "Chimney-Pot",
+      "date": "2026-12-24",
+      "tags": [
+        "示例",
+        "叙事"
+      ],
+      "file": "compiled/Story-like-Document/scp-free-story-001_示例故事.html"
+    }
+  ],
+  "generated_at": "2026-12-24T16:33:54+00:00"
+}
